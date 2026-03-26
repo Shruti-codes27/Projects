@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang = "en">
+
+   <head>
+      <meta charset="UTF-8" >
+      <meta name="viewport" content="width=device-width">
+
+      <title>Password Generator</title>
+
+      <link rel="stylesheet" href="/Password Generator/style.css">>
+
+   </head>
+
+   <body>
+
+       <main class="card" role="main">
+
+         <header>
+            <div class="logo">PW</div>
+            <div>
+                <h1>PASSWORD GENERATOR</h1>
+                <p class="lead">Generates secure random passwords with adjustable length and character sets. 
+                      Built with arrays, string manipulation and Clipboard API.</p>
+            </div>
+         </header>
+
+         <section class="grid" style="margin-top:18px">
+
+            <!-- Left controls -->
+             <div class="controls">
+                <div class="row">
+                    <label for="length">Password Length</label>
+                    <div class="length-value" id="lengthValue">15</div>
+                </div>
+                <div style="margin-bottom:8px">
+                    <input id="length" type="range" min="4" max="64" value="16">
+                </div>
+
+                <div class="row">
+                    <label class="small">Include Characters</label>
+                </div>
+
+                <div class="checkboxes">
+                    <label class="switch"><input id="lowercase" type="checkbox" checked/>
+                        <span class="small">Lowercase (a-z)</span>
+                    </label>
+
+                    <label class="switch"><input id="uppercase" type="checkbox" checked/>
+                         <span class="small">Uppercase (A-Z)</span>
+                    </label>
+
+                    <label class="switch"><input id="numbers" type="checkbox" checked/>
+                          <span class="small">Numbers (0-9)</span>
+                    </label>
+
+                    <label class="switch"><input id="symbols" type="checkbox" checked/>
+                        <span class="small">Symbols (!@#$%^&*)</span>
+                    </label>
+
+                </div>
+
+                <div style="margin-top:12px; display:flex; gap:10px;">
+                    <button id="generateBtn" class="btn">Generate</button>
+                    <button id="shuffleBtn" class="btn secondary">Regenerate</button>
+                </div>
+
+                <div style="margin-top:12px">
+                    <label class="small">Options</label>
+                    <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap">
+                        <label class="switch"><input id="avoidAmbiguous" type="checkbox"/>
+                            <span class="small">Avoid Ambiguous Characters (0,O,l,I)</span>
+                        </label>
+
+                        <label class="switch"><input id="includeSpaces" type="checkbox">
+                            <span class="small">Allow spaces</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="margin-top:12px" class="small">Concepts used: 
+                    arrays, random selection, string building, clipboard API, DOM manipulation.
+                </div>
+             </div>
+              
+
+             <!-- right preview + copy -->
+             <aside class="preview">
+                <div class="password-box">
+                    <div class="password-text" id="password">P@ssw0rd!Example123</div>
+                    <div style="margin-left:auto; display:flex; gap:8px">
+                        <button id="copyBtn" class="btn secondary">Copy</button>
+                        <button id="eyeBtn" class="btn secondary">Hide</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="meta">Strength</div>
+                    <div class="strength" aria-hidden="true"><i id="strengthBar"></i></div>
+                    <div class="meta" id="strengthText">Strong</div>
+                </div>
+
+                 <div style="display:flex;gap:8px;align-items:center;">
+                 <button id="downloadBtn" class="btn secondary">Download as .txt</button>
+                 <div class="small" style="margin-left:auto">Tip: Click <strong>Copy</strong> to use the password instantly.</div>
+                 </div>
+
+               <footer>Notes: Always keep a copy of your passwords.</footer>
+             </aside>
+         </section>
+
+    <section style="margin-top:18px">
+      <details style="background:transparent;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)">
+        <summary style="cursor:pointer">How it works (short)</summary>
+        <p class="small" style="margin-top:8px">The script creates arrays for each enabled character type, optionally filters ambiguous characters, then randomly picks characters until the requested length is reached. It ensures a good distribution by guaranteeing at least one character from each selected set (if possible).</p>
+      </details>
+    </section>
+  </main>
+
+   <script src="/Password Generator/script.js"></script>
+
+   <!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+
+    </script>
+
+
+</body>
+</html>

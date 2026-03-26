@@ -1,0 +1,217 @@
+/* Simple modern card style */
+
+:root {
+    --bg: rgb(0, 0, 0);
+    --card: rgb(92, 92, 232);
+    --accent: red;
+    --muted: rgb(7, 7, 7);
+    --glass: rgb(160, 160, 238);
+    --radius: 14px;
+    --pad: 20px;
+    font-family: Inter, system-ui, -apple-system, 'Segeo UI', Roboto, 'Helvetic Neue', Arial;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 100px;
+    background: rgb(198, 215, 237);
+    color: rgb(11, 10, 10);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    font-weight: 200px;
+    margin-top: 50px;
+}
+
+.card {
+    width: min(720px, 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    box-shadow: rgb(7, 62, 244) 0px 4px 24px -8px;
+    border: rgb(1, 0, 11);
+    padding: 28px;
+    margin-top: 0;
+}
+
+header {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.logo {
+    width: 66px;
+    height: 50px;
+    border-radius: 12px;
+    background: rgb(220, 77, 201);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    box-shadow: rgb(225, 77, 200) 0px 0px 12px;
+}
+
+h1 {
+    font-size: 25px;
+    margin: 10;
+    margin-top: 0px;
+    font-weight: 700;
+    color: rgb(20, 4, 143);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    font-style: bold;
+}
+
+p.lead {
+    margin:6px 0 18px;
+    color:rgb(1, 0, 11);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 50px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 18px;
+}
+
+@media (max-width:800px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* left column */
+.controls {
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 20px;
+    border: 2px solid rgb(23, 30, 99);
+}
+
+.row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 0px;
+    background: rgba(189, 238, 251, 0.728);
+    padding: 10px;
+    border-radius: 10px;
+    border:#080808;
+    width: 95%;
+    color: rgb(14, 13, 13);
+    font-weight: 400px;
+    margin-bottom: 20px;
+    
+}
+
+label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.length-value {
+    margin-left:auto;
+    font-weight: 600;
+}
+
+.checkboxes {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgb(202, 202, 246);
+    padding: 10px;
+    width: 100%;
+    color: black;
+    font-weight: 400px;
+    border-radius: 10px;
+
+}
+
+input[type=range] {
+    width:100%;
+}
+
+/* right column */
+.preview{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.password-box {
+    background: #9562ef;
+    padding: 20px;
+    border-radius: 12px;
+    border: 2px solid rgb(23, 30, 99);
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.password-text {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', monospace;
+    font-size: 16px;
+    word-break: break-all;
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    background: #080808;
+    color: white;
+    font-weight: 10px;
+    cursor: pointer;
+    border: 2px solid rgb(215, 143, 215);
+    box-shadow: rgb(225, 77, 200) 0px 0px 12px;
+}
+
+.strength {
+    height: 10px;
+    border-radius: 8px;
+    background: rgb(247, 249, 247);
+    overflow: hidden;
+}
+
+.strength>i {
+    display: block;
+    height: 100%;
+    width: 0%;
+}
+
+.meta {
+    font-size: 13px;
+    color: black;
+    font-weight: 100px;
+}
+
+.footer {
+    margin-top: 16px;
+    color: rgb(17, 16, 16);
+    font-size: 13px;
+}
+
+.small {
+    font-size: 14px;
+    color: rgb(18, 18, 18);
+    font-weight: 200px;
+}
+
+
+
+
